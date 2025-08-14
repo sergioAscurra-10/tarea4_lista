@@ -1,0 +1,28 @@
+﻿@model tarea4_listas.Models.CategoriaRazas
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center" data-category="@Model.nombreCategoria">
+    <h1>@Model.nombreCategoria</h1>
+    <p>@Model.descripcion</p>
+</div>
+
+<div id="lista-items" class="row gy-4">
+
+</div>
+
+<div class="mt-5">
+    <ul id="paginacion-controles" class="pagination justify-content-center">
+
+    </ul>
+</div>
+
+
+@section Scripts {
+    <script>
+        const todasLasRazas = @Html.Raw(Json.Serialize(Model.Razas));
+    </script>
+    <script src="~/js/paginacion.js"></script>
+}
